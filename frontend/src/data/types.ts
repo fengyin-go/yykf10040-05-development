@@ -14,6 +14,7 @@ export type ModuleMeta = {
   entity: string
   desc: string
   fields: string[]
+  requiredFields?: string[]
   statuses: string[]
   actions: string[]
   actionTargets: Record<string, string>
@@ -31,6 +32,26 @@ export type PageResult = {
 export type ActionResult = {
   ok: boolean
   message: string
+  entry?: EntryRow | { items: EntryRow[] } | Record<string, unknown> | null
+}
+
+export type PermitBasis = {
+  可拆除: boolean
+  申请编号?: string
+  当前状态?: string
+  许可回执编号?: string
+  依据报告编号?: string
+  依据强度?: string
+  报告仍有效?: boolean
+  原因?: string
+}
+
+export type SlotStatusResult = {
+  预定班次: string
+  可保留: boolean
+  占用申请编号: string | null
+  占用拆除部位: string | null
+  占用申请状态: string | null
 }
 
 export type OverviewResult = {

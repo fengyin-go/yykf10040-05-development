@@ -38,11 +38,44 @@ export async function runAction(
   key: string,
   id: number,
   action: string,
+  params: Record<string, string | number> = {},
 ): Promise<ActionResult> {
   const response = await request(`/api/${key}/${id}/actions`, {
     method: 'POST',
-    body: JSON.stringify({ action }),
+    body: JSON.stringify({ action, params }),
   })
+  return await response.json()
+}
+
+export type CandidateReport = EntryRow
+
+export async function candidateReports(location: string): Promise<ActionResult> {
+  const query = new URLSearchParams({ location })
+  const response = await request(`/api/formwork/candidate-reports?${query}`)
+  return await response.json()
+}
+
+export type SlotStatus = {
+  预定班次: string
+  可保留: boolean
+  占用申请编号: string | null
+  占用拆除部位: string | null
+  占用申请状态: string | null
+}
+
+export async function slotStatus(
+  slot: string,
+  location = '',
+  entryId?: number,
+): Promise<ActionResult> {
+  const query = new URLSearchParams({ slot, location })
+  if (entryId !== undefined) query.set('entry_id', String(entryId))
+  const response = await request(`/api/formwork/slot-status?${query}`)
+  return await response.json()
+}
+
+export async function permitBasis(entryId: number): Promise<ActionResult> {
+  const response = await request(`/api/formwork/${entryId}/permit-basis`)
   return await response.json()
 }
 
